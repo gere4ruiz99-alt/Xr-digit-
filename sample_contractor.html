@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Marco Reyes — Contractor & Remodeling</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#08070a;--card:#0f0e14;--dark:#12111a;--acc:#e8a020;--al:#f5c84a;--text:#f0eef8;--muted:rgba(240,238,248,.45);--border:rgba(232,160,32,.14);}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;line-height:1.6;}
+
+@keyframes gS{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes count{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(8,7,10,.95);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px);}
+.nav-brand{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:2px;color:var(--al);}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--acc);}
+.nav-cta{font-size:.56rem;letter-spacing:3px;text-transform:uppercase;background:var(--acc);color:#0d0a04;padding:8px 18px;text-decoration:none;font-weight:700;font-family:'Cinzel',serif;}
+
+/* HERO */
+#hero{min-height:92vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:80px 32px;position:relative;overflow:hidden;max-width:1100px;margin:0 auto;}
+.hero-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 700px 500px at 70% 40%,rgba(232,160,32,.05),transparent),radial-gradient(ellipse 400px 400px at 10% 80%,rgba(100,80,200,.04),transparent);}
+.hero-eyebrow{font-size:.58rem;letter-spacing:6px;text-transform:uppercase;color:var(--acc);margin-bottom:16px;opacity:.8;}
+.hero-name{font-family:'Cinzel',serif;font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;color:#fff;margin-bottom:12px;}
+.hero-name span{color:var(--al);}
+.hero-title{font-size:clamp(.9rem,2vw,1.2rem);color:var(--muted);margin-bottom:8px;letter-spacing:1px;}
+.hero-location{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:rgba(232,160,32,.4);margin-bottom:36px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-acc{background:linear-gradient(90deg,#e8a020,#f5c84a,#e8a020);background-size:200%;animation:gS 3s ease infinite;color:#0d0a04;padding:12px 28px;text-decoration:none;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;font-family:'Cinzel',serif;}
+.btn-out{border:1px solid var(--border);color:var(--muted);padding:12px 28px;text-decoration:none;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;transition:all .3s;}
+.btn-out:hover{border-color:var(--acc);color:var(--al);}
+.hero-stats{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.hstat{display:flex;flex-direction:column;}
+.hstat-num{font-family:'Cinzel',serif;font-size:1.8rem;color:var(--al);line-height:1;}
+.hstat-lbl{font-size:.52rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+
+/* SERVICES */
+#services{padding:64px 24px;background:var(--dark);}
+.section-inner{max-width:1060px;margin:0 auto;}
+.sec-label{font-size:.54rem;letter-spacing:6px;text-transform:uppercase;color:var(--acc);margin-bottom:8px;}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3vw,2rem);color:#fff;margin-bottom:28px;line-height:1.2;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
+.svc-box{background:var(--card);border:1px solid var(--border);padding:24px 20px;transition:all .35s;position:relative;}
+.svc-box:hover{border-color:rgba(232,160,32,.3);background:#15130e;transform:translateY(-3px);}
+.svc-box::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transition:opacity .35s;}
+.svc-box:hover::after{opacity:1;}
+.svc-ico{font-size:1.5rem;margin-bottom:12px;display:block;animation:float 3s ease-in-out infinite;}
+.svc-name{font-family:'Cinzel',serif;font-size:.9rem;color:#fff;margin-bottom:6px;font-weight:400;}
+.svc-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+
+/* WORK */
+#work{padding:64px 24px;}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:28px;}
+.work-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:all .35s;}
+.work-card:hover{border-color:rgba(232,160,32,.3);transform:translateY(-3px);}
+.work-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#1a1408,#0f0e14);display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.work-info{padding:16px 18px;}
+.work-title{font-family:'Cinzel',serif;font-size:.88rem;color:#fff;margin-bottom:3px;}
+.work-cat{font-size:.5rem;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:8px;display:block;}
+.work-desc{font-size:.75rem;color:var(--muted);line-height:1.5;}
+
+/* PROCESS */
+#process{padding:64px 24px;background:var(--dark);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;}
+.step{padding:24px 18px;border-top:2px solid rgba(232,160,32,.2);position:relative;}
+.step-n{font-family:'Cinzel',serif;font-size:2.2rem;color:rgba(232,160,32,.1);line-height:1;margin-bottom:12px;}
+.step-title{font-family:'Cinzel',serif;font-size:.85rem;color:#fff;margin-bottom:8px;}
+.step-text{font-size:.75rem;color:var(--muted);line-height:1.6;}
+.step-arr{position:absolute;top:28px;right:-12px;color:rgba(232,160,32,.2);font-size:1rem;}
+
+/* CONTACT */
+#contact{padding:64px 24px;}
+.contact-wrap{max-width:840px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.contact-left{}
+.c-row{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--border);text-decoration:none;color:inherit;transition:all .3s;margin-bottom:10px;}
+.c-row:hover{border-color:rgba(232,160,32,.3);background:rgba(232,160,32,.02);}
+.c-ico{font-size:1rem;flex-shrink:0;margin-top:2px;}
+.c-lbl{font-size:.5rem;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:2px;}
+.c-val{font-size:.88rem;color:var(--text);}
+.contact-form{display:flex;flex-direction:column;gap:12px;}
+.cf-label{font-size:.54rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;display:block;}
+.cf-input,.cf-textarea,.cf-select{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 13px;font-family:'Rajdhani',sans-serif;font-size:.85rem;outline:none;transition:border .3s;-webkit-appearance:none;}
+.cf-input:focus,.cf-textarea:focus,.cf-select:focus{border-color:rgba(232,160,32,.4);}
+.cf-textarea{resize:vertical;min-height:90px;}
+.cf-select option{background:var(--dark);}
+.btn-submit{background:linear-gradient(90deg,#e8a020,#f5c84a,#e8a020);background-size:200%;animation:gS 3s ease infinite;color:#0d0a04;padding:12px;border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;width:100%;}
+
+footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.foot-brand{font-family:'Cinzel',serif;font-size:.85rem;color:var(--al);letter-spacing:2px;}
+.foot-copy{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:rgba(232,160,32,.2);}
+.foot-copy a{color:rgba(232,160,32,.4);text-decoration:none;}
+
+.xr-badge{position:fixed;bottom:16px;right:16px;background:rgba(8,7,10,.9);border:1px solid rgba(232,160,32,.2);padding:6px 12px;font-size:.46rem;letter-spacing:3px;text-transform:uppercase;color:rgba(232,160,32,.55);z-index:100;backdrop-filter:blur(8px);}
+.xr-badge a{color:rgba(232,160,32,.8);text-decoration:none;}
+
+@media(max-width:680px){
+  nav{padding:12px 16px;}.nav-links{display:none;}
+  #hero{padding:80px 16px 48px;}
+  .steps{grid-template-columns:1fr 1fr;}.step-arr{display:none;}
+  .contact-wrap{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="hero-bg"></div>
+
+<nav>
+  <div class="nav-brand">Marco Reyes</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/12567555573" target="_blank" class="nav-cta">Free Quote</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-eyebrow">Licensed Contractor · Mexico City</div>
+  <h1 class="hero-name">Marco <span>Reyes</span></h1>
+  <div class="hero-title">Painter & Remodeling Specialist</div>
+  <div class="hero-location">📍 CDMX · Serving nationwide</div>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-acc">Get Free Quote</a>
+    <a href="#work" class="btn-out">See My Work</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-num">12+</span><span class="hstat-lbl">Years Experience</span></div>
+    <div class="hstat"><span class="hstat-num">300+</span><span class="hstat-lbl">Projects Done</span></div>
+    <div class="hstat"><span class="hstat-num">100%</span><span class="hstat-lbl">Satisfaction</span></div>
+    <div class="hstat"><span class="hstat-num">5★</span><span class="hstat-lbl">Avg Review</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="sec-label">What I Do</div>
+    <h2 class="sec-title">Full service. Done right.</h2>
+    <div class="svc-grid">
+      <div class="svc-box">
+        <span class="svc-ico">🎨</span>
+        <div class="svc-name">Interior Painting</div>
+        <div class="svc-desc">Premium paint application, surface prep, color consultation. Walls, ceilings, trim — flawless finish.</div>
+      </div>
+      <div class="svc-box">
+        <span class="svc-ico">🏠</span>
+        <div class="svc-name">Exterior Painting</div>
+        <div class="svc-desc">Weather-resistant coatings, full surface cleaning, crack repair before painting. Curb appeal guaranteed.</div>
+      </div>
+      <div class="svc-box">
+        <span class="svc-ico">🚿</span>
+        <div class="svc-name">Bathroom Remodel</div>
+        <div class="svc-desc">Tile installation, fixtures, waterproofing, full gut-and-redo or cosmetic refresh. Budget to premium.</div>
+      </div>
+      <div class="svc-box">
+        <span class="svc-ico">🍳</span>
+        <div class="svc-name">Kitchen Updates</div>
+        <div class="svc-desc">Cabinet refinishing, backsplash tile, countertop installation, lighting upgrades.</div>
+      </div>
+      <div class="svc-box">
+        <span class="svc-ico">🪟</span>
+        <div class="svc-name">Drywall & Texture</div>
+        <div class="svc-desc">New drywall installation, repairs, smooth or textured finishes, popcorn removal.</div>
+      </div>
+      <div class="svc-box">
+        <span class="svc-ico">🔨</span>
+        <div class="svc-name">General Remodeling</div>
+        <div class="svc-desc">Flooring, trim work, room conversions, additions. Licensed and insured for any project size.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-inner">
+    <div class="sec-label">Portfolio</div>
+    <h2 class="sec-title">Recent Projects</h2>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb">🛁</div>
+        <div class="work-info">
+          <div class="work-title">Master Bathroom Renovation</div>
+          <span class="work-cat">Full Remodel</span>
+          <div class="work-desc">Complete gut-to-finish bathroom in Roma Norte. New tile, glass shower, double vanity.</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">🎨</div>
+        <div class="work-info">
+          <div class="work-title">Residential Interior</div>
+          <span class="work-cat">Interior Painting</span>
+          <div class="work-desc">4-bedroom home, full repaint with custom accent walls. 3-day completion.</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">🏢</div>
+        <div class="work-info">
+          <div class="work-title">Office Remodel</div>
+          <span class="work-cat">Commercial</span>
+          <div class="work-desc">340m² commercial space, new flooring, paint, drop ceiling, lighting overhaul.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-inner">
+    <div class="sec-label">How It Works</div>
+    <h2 class="sec-title">Simple process.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Free Quote</div>
+        <div class="step-text">Call or WhatsApp. I visit the site, assess the work, and give you a transparent written quote. No surprises.</div>
+        <div class="step-arr">→</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">We Plan</div>
+        <div class="step-text">Materials, timeline, budget — agreed and confirmed before a single tool comes out.</div>
+        <div class="step-arr">→</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">We Build</div>
+        <div class="step-text">My crew shows up on time, works clean, and keeps you updated daily until the job is done.</div>
+        <div class="step-arr">→</div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">You Love It</div>
+        <div class="step-text">Final walkthrough together. If anything isn't perfect, we fix it. Payment on completion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="sec-label">Let's Talk</div>
+    <h2 class="sec-title" style="margin-bottom:28px;">Get your free quote.</h2>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <a href="https://wa.me/12567555573" target="_blank" class="c-row">
+          <span class="c-ico">💬</span>
+          <div><div class="c-lbl">WhatsApp</div><div class="c-val">+52 55 1234 5678</div></div>
+        </a>
+        <a href="tel:+5512345678" class="c-row">
+          <span class="c-ico">📞</span>
+          <div><div class="c-lbl">Phone</div><div class="c-val">+52 55 1234 5678</div></div>
+        </a>
+        <div class="c-row">
+          <span class="c-ico">📍</span>
+          <div><div class="c-lbl">Based In</div><div class="c-val">Mexico City · Nationwide</div></div>
+        </div>
+        <div class="c-row">
+          <span class="c-ico">🕐</span>
+          <div><div class="c-lbl">Hours</div><div class="c-val">Mon–Sat · 7 AM – 6 PM</div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div><label class="cf-label">Your Name</label><input type="text" class="cf-input" placeholder="Full name"/></div>
+        <div><label class="cf-label">Phone / WhatsApp</label><input type="tel" class="cf-input" placeholder="+52 ..."/></div>
+        <div>
+          <label class="cf-label">Service Needed</label>
+          <select class="cf-select">
+            <option>Select service...</option>
+            <option>Interior Painting</option>
+            <option>Exterior Painting</option>
+            <option>Bathroom Remodel</option>
+            <option>Kitchen Updates</option>
+            <option>Drywall & Texture</option>
+            <option>General Remodeling</option>
+          </select>
+        </div>
+        <div><label class="cf-label">Project Details</label><textarea class="cf-textarea" placeholder="Describe your project..."></textarea></div>
+        <button class="btn-submit" onclick="sendWA()">Request Free Quote via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">Marco Reyes · Contractor</div>
+  <div class="foot-copy">© 2025 · Website by <a href="#">XR•Digità</a></div>
+</footer>
+<div class="xr-badge">Made by <a href="#">XR•Digità</a></div>
+
+<script>
+function sendWA(){
+  const name=document.querySelector('.cf-input').value.trim();
+  const svc=document.querySelector('.cf-select').value;
+  const msg=document.querySelector('.cf-textarea').value.trim();
+  const text=`Hola Marco! 👋\n\nNombre: ${name||'—'}\nServicio: ${svc}\n\nDetalles: ${msg||'—'}`;
+  window.open('https://wa.me/12567555573?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
